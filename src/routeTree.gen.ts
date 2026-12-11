@@ -10,33 +10,188 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as BluviaRouteImport } from './routes/bluvia'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ProductsRouteImport } from './routes/products'
+import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as ServiceRouteImport } from './routes/service'
+import { Route as SolutionsRouteImport } from './routes/solutions'
+import { Route as ProductsBluvia500RouteImport } from './routes/products.bluvia-500'
+import { Route as SolutionsBottledWaterRouteImport } from './routes/solutions.bottled-water'
+import { Route as SolutionsCommercialRouteImport } from './routes/solutions.commercial'
+import { Route as SolutionsHomeRouteImport } from './routes/solutions.home'
+import { Route as SolutionsIndustrialRouteImport } from './routes/solutions.industrial'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BluviaRoute = BluviaRouteImport.update({
+  id: '/bluvia',
+  path: '/bluvia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsRoute = ProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceRoute = ServiceRouteImport.update({
+  id: '/service',
+  path: '/service',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolutionsRoute = SolutionsRouteImport.update({
+  id: '/solutions',
+  path: '/solutions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsBluvia500Route = ProductsBluvia500RouteImport.update({
+  id: '/bluvia-500',
+  path: '/bluvia-500',
+  getParentRoute: () => ProductsRoute,
+} as any)
+const SolutionsBottledWaterRoute = SolutionsBottledWaterRouteImport.update({
+  id: '/bottled-water',
+  path: '/bottled-water',
+  getParentRoute: () => SolutionsRoute,
+} as any)
+const SolutionsCommercialRoute = SolutionsCommercialRouteImport.update({
+  id: '/commercial',
+  path: '/commercial',
+  getParentRoute: () => SolutionsRoute,
+} as any)
+const SolutionsHomeRoute = SolutionsHomeRouteImport.update({
+  id: '/home',
+  path: '/home',
+  getParentRoute: () => SolutionsRoute,
+} as any)
+const SolutionsIndustrialRoute = SolutionsIndustrialRouteImport.update({
+  id: '/industrial',
+  path: '/industrial',
+  getParentRoute: () => SolutionsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/bluvia': typeof BluviaRoute
+  '/contact': typeof ContactRoute
+  '/products': typeof ProductsRouteWithChildren
+  '/projects': typeof ProjectsRoute
+  '/service': typeof ServiceRoute
+  '/solutions': typeof SolutionsRouteWithChildren
+  '/products/bluvia-500': typeof ProductsBluvia500Route
+  '/solutions/bottled-water': typeof SolutionsBottledWaterRoute
+  '/solutions/commercial': typeof SolutionsCommercialRoute
+  '/solutions/home': typeof SolutionsHomeRoute
+  '/solutions/industrial': typeof SolutionsIndustrialRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/bluvia': typeof BluviaRoute
+  '/contact': typeof ContactRoute
+  '/products': typeof ProductsRouteWithChildren
+  '/projects': typeof ProjectsRoute
+  '/service': typeof ServiceRoute
+  '/solutions': typeof SolutionsRouteWithChildren
+  '/products/bluvia-500': typeof ProductsBluvia500Route
+  '/solutions/bottled-water': typeof SolutionsBottledWaterRoute
+  '/solutions/commercial': typeof SolutionsCommercialRoute
+  '/solutions/home': typeof SolutionsHomeRoute
+  '/solutions/industrial': typeof SolutionsIndustrialRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/bluvia': typeof BluviaRoute
+  '/contact': typeof ContactRoute
+  '/products': typeof ProductsRouteWithChildren
+  '/projects': typeof ProjectsRoute
+  '/service': typeof ServiceRoute
+  '/solutions': typeof SolutionsRouteWithChildren
+  '/products/bluvia-500': typeof ProductsBluvia500Route
+  '/solutions/bottled-water': typeof SolutionsBottledWaterRoute
+  '/solutions/commercial': typeof SolutionsCommercialRoute
+  '/solutions/home': typeof SolutionsHomeRoute
+  '/solutions/industrial': typeof SolutionsIndustrialRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/bluvia'
+    | '/contact'
+    | '/products'
+    | '/projects'
+    | '/service'
+    | '/solutions'
+    | '/products/bluvia-500'
+    | '/solutions/bottled-water'
+    | '/solutions/commercial'
+    | '/solutions/home'
+    | '/solutions/industrial'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/bluvia'
+    | '/contact'
+    | '/products'
+    | '/projects'
+    | '/service'
+    | '/solutions'
+    | '/products/bluvia-500'
+    | '/solutions/bottled-water'
+    | '/solutions/commercial'
+    | '/solutions/home'
+    | '/solutions/industrial'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/bluvia'
+    | '/contact'
+    | '/products'
+    | '/projects'
+    | '/service'
+    | '/solutions'
+    | '/products/bluvia-500'
+    | '/solutions/bottled-water'
+    | '/solutions/commercial'
+    | '/solutions/home'
+    | '/solutions/industrial'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  BluviaRoute: typeof BluviaRoute
+  ContactRoute: typeof ContactRoute
+  ProductsRoute: typeof ProductsRouteWithChildren
+  ProjectsRoute: typeof ProjectsRoute
+  ServiceRoute: typeof ServiceRoute
+  SolutionsRoute: typeof SolutionsRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +203,132 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bluvia': {
+      id: '/bluvia'
+      path: '/bluvia'
+      fullPath: '/bluvia'
+      preLoaderRoute: typeof BluviaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products': {
+      id: '/products'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof ProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service': {
+      id: '/service'
+      path: '/service'
+      fullPath: '/service'
+      preLoaderRoute: typeof ServiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solutions': {
+      id: '/solutions'
+      path: '/solutions'
+      fullPath: '/solutions'
+      preLoaderRoute: typeof SolutionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products/bluvia-500': {
+      id: '/products/bluvia-500'
+      path: '/bluvia-500'
+      fullPath: '/products/bluvia-500'
+      preLoaderRoute: typeof ProductsBluvia500RouteImport
+      parentRoute: typeof ProductsRoute
+    }
+    '/solutions/bottled-water': {
+      id: '/solutions/bottled-water'
+      path: '/bottled-water'
+      fullPath: '/solutions/bottled-water'
+      preLoaderRoute: typeof SolutionsBottledWaterRouteImport
+      parentRoute: typeof SolutionsRoute
+    }
+    '/solutions/commercial': {
+      id: '/solutions/commercial'
+      path: '/commercial'
+      fullPath: '/solutions/commercial'
+      preLoaderRoute: typeof SolutionsCommercialRouteImport
+      parentRoute: typeof SolutionsRoute
+    }
+    '/solutions/home': {
+      id: '/solutions/home'
+      path: '/home'
+      fullPath: '/solutions/home'
+      preLoaderRoute: typeof SolutionsHomeRouteImport
+      parentRoute: typeof SolutionsRoute
+    }
+    '/solutions/industrial': {
+      id: '/solutions/industrial'
+      path: '/industrial'
+      fullPath: '/solutions/industrial'
+      preLoaderRoute: typeof SolutionsIndustrialRouteImport
+      parentRoute: typeof SolutionsRoute
+    }
   }
 }
 
+interface ProductsRouteChildren {
+  ProductsBluvia500Route: typeof ProductsBluvia500Route
+}
+
+const ProductsRouteChildren: ProductsRouteChildren = {
+  ProductsBluvia500Route: ProductsBluvia500Route,
+}
+
+const ProductsRouteWithChildren = ProductsRoute._addFileChildren(
+  ProductsRouteChildren,
+)
+
+interface SolutionsRouteChildren {
+  SolutionsBottledWaterRoute: typeof SolutionsBottledWaterRoute
+  SolutionsCommercialRoute: typeof SolutionsCommercialRoute
+  SolutionsHomeRoute: typeof SolutionsHomeRoute
+  SolutionsIndustrialRoute: typeof SolutionsIndustrialRoute
+}
+
+const SolutionsRouteChildren: SolutionsRouteChildren = {
+  SolutionsBottledWaterRoute: SolutionsBottledWaterRoute,
+  SolutionsCommercialRoute: SolutionsCommercialRoute,
+  SolutionsHomeRoute: SolutionsHomeRoute,
+  SolutionsIndustrialRoute: SolutionsIndustrialRoute,
+}
+
+const SolutionsRouteWithChildren = SolutionsRoute._addFileChildren(
+  SolutionsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  BluviaRoute: BluviaRoute,
+  ContactRoute: ContactRoute,
+  ProductsRoute: ProductsRouteWithChildren,
+  ProjectsRoute: ProjectsRoute,
+  ServiceRoute: ServiceRoute,
+  SolutionsRoute: SolutionsRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
