@@ -2,7 +2,9 @@ import homeSolutions from "@/assets/home-solutions.webp.asset.json";
 import commercialSolutions from "@/assets/commercial-solutions.webp.asset.json";
 import industrialSolutions from "@/assets/industrial-solutions.webp.asset.json";
 import bottledSolutions from "@/assets/bottled-water-solutions.webp.asset.json";
-import productFamily from "@/assets/bluvia-product-family.webp.asset.json";
+import product500 from "@/assets/bluvia-500-illustration.webp.asset.json";
+import product1000 from "@/assets/capacity-1000-illustration.webp.asset.json";
+import product2500 from "@/assets/capacity-2500-illustration.webp.asset.json";
 
 export const contact = {
   phoneDisplay: "070 620 2320",
@@ -68,7 +70,7 @@ export const products = [
     name: "BLUVIA 500",
     capacity: "Up to 500 Liters per Day",
     description: "A complete water purification system for suitably assessed applications.",
-    image: productFamily.url,
+    image: product500.url,
     position: "left",
     href: "/products/bluvia-500",
     badge: "Featured",
@@ -77,7 +79,7 @@ export const products = [
     name: "1,000 LPD System",
     capacity: "Capacity category · 1,000 LPD",
     description: "Contact us for specifications and a suitable configuration.",
-    image: productFamily.url,
+    image: product1000.url,
     position: "center",
     href: "/contact",
     badge: "Capacity option",
@@ -86,7 +88,7 @@ export const products = [
     name: "2,500–3,000 LPD System",
     capacity: "Capacity category · 2,500–3,000 LPD",
     description: "Contact us for specifications and a suitable configuration.",
-    image: productFamily.url,
+    image: product2500.url,
     position: "right",
     href: "/contact",
     badge: "Capacity option",

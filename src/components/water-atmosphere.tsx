@@ -10,7 +10,10 @@ export function WaterAtmosphere({ density = 34 }: { density?: number }) {
     if (!context) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let frame = 0;
+    let visible = true;
+    const styles = getComputedStyle(document.documentElement);
+    const aqua = styles.getPropertyValue("--aqua").trim();
+    const highlight = styles.getPropertyValue("--on-dark").trim();
     let width = 0;
     let height = 0;
     let animationFrame = 0;
@@ -35,6 +38,7 @@ export function WaterAtmosphere({ density = 34 }: { density?: number }) {
     };
 
     const draw = () => {
+      if (!visible && !reduced) { animationFrame = requestAnimationFrame(draw); return; }
       context.clearRect(0, 0, width, height);
       for (const particle of particles) {
         if (!reduced) {
@@ -47,15 +51,15 @@ export function WaterAtmosphere({ density = 34 }: { density?: number }) {
         const x = particle.x * width;
         const y = particle.y * height;
         const glow = context.createRadialGradient(x, y, 0, x, y, particle.radius * 3);
-        glow.addColorStop(0, `rgba(170, 246, 255, ${particle.alpha})`);
-        glow.addColorStop(0.45, `rgba(54, 230, 242, ${particle.alpha * 0.5})`);
-        glow.addColorStop(1, "rgba(54, 230, 242, 0)");
+        glow.addColorStop(0, `color-mix(in oklab, ${highlight} ${particle.alpha * 100}%, transparent)`);
+        glow.addColorStop(0.45, `color-mix(in oklab, ${aqua} ${particle.alpha * 50}%, transparent)`);
+        glow.addColorStop(1, "transparent");
         context.fillStyle = glow;
         context.beginPath();
         context.arc(x, y, particle.radius * 3, 0, Math.PI * 2);
         context.fill();
       }
-      frame += 1;
+
       if (!reduced) animationFrame = requestAnimationFrame(draw);
     };
 
@@ -63,10 +67,12 @@ export function WaterAtmosphere({ density = 34 }: { density?: number }) {
     draw();
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
+    const visibility = new IntersectionObserver(([entry]) => { visible = entry?.isIntersecting ?? false; });
+    visibility.observe(canvas);
     return () => {
       observer.disconnect();
       cancelAnimationFrame(animationFrame);
-      frame = 0;
+      visibility.disconnect();
     };
   }, [density]);
 

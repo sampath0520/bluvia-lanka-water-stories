@@ -17,7 +17,9 @@ import { Route as ProductsRouteImport } from './routes/products'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ServiceRouteImport } from './routes/service'
 import { Route as SolutionsRouteImport } from './routes/solutions'
+import { Route as ProductsIndexRouteImport } from './routes/products.index'
 import { Route as ProductsBluvia500RouteImport } from './routes/products.bluvia-500'
+import { Route as SolutionsIndexRouteImport } from './routes/solutions.index'
 import { Route as SolutionsBottledWaterRouteImport } from './routes/solutions.bottled-water'
 import { Route as SolutionsCommercialRouteImport } from './routes/solutions.commercial'
 import { Route as SolutionsHomeRouteImport } from './routes/solutions.home'
@@ -63,10 +65,20 @@ const SolutionsRoute = SolutionsRouteImport.update({
   path: '/solutions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductsIndexRoute = ProductsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProductsRoute,
+} as any)
 const ProductsBluvia500Route = ProductsBluvia500RouteImport.update({
   id: '/bluvia-500',
   path: '/bluvia-500',
   getParentRoute: () => ProductsRoute,
+} as any)
+const SolutionsIndexRoute = SolutionsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SolutionsRoute,
 } as any)
 const SolutionsBottledWaterRoute = SolutionsBottledWaterRouteImport.update({
   id: '/bottled-water',
@@ -103,21 +115,23 @@ export interface FileRoutesByFullPath {
   '/solutions/commercial': typeof SolutionsCommercialRoute
   '/solutions/home': typeof SolutionsHomeRoute
   '/solutions/industrial': typeof SolutionsIndustrialRoute
+  '/products/': typeof ProductsIndexRoute
+  '/solutions/': typeof SolutionsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/bluvia': typeof BluviaRoute
   '/contact': typeof ContactRoute
-  '/products': typeof ProductsRouteWithChildren
   '/projects': typeof ProjectsRoute
   '/service': typeof ServiceRoute
-  '/solutions': typeof SolutionsRouteWithChildren
   '/products/bluvia-500': typeof ProductsBluvia500Route
   '/solutions/bottled-water': typeof SolutionsBottledWaterRoute
   '/solutions/commercial': typeof SolutionsCommercialRoute
   '/solutions/home': typeof SolutionsHomeRoute
   '/solutions/industrial': typeof SolutionsIndustrialRoute
+  '/products': typeof ProductsIndexRoute
+  '/solutions': typeof SolutionsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -134,6 +148,8 @@ export interface FileRoutesById {
   '/solutions/commercial': typeof SolutionsCommercialRoute
   '/solutions/home': typeof SolutionsHomeRoute
   '/solutions/industrial': typeof SolutionsIndustrialRoute
+  '/products/': typeof ProductsIndexRoute
+  '/solutions/': typeof SolutionsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -151,21 +167,23 @@ export interface FileRouteTypes {
     | '/solutions/commercial'
     | '/solutions/home'
     | '/solutions/industrial'
+    | '/products/'
+    | '/solutions/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/bluvia'
     | '/contact'
-    | '/products'
     | '/projects'
     | '/service'
-    | '/solutions'
     | '/products/bluvia-500'
     | '/solutions/bottled-water'
     | '/solutions/commercial'
     | '/solutions/home'
     | '/solutions/industrial'
+    | '/products'
+    | '/solutions'
   id:
     | '__root__'
     | '/'
@@ -181,6 +199,8 @@ export interface FileRouteTypes {
     | '/solutions/commercial'
     | '/solutions/home'
     | '/solutions/industrial'
+    | '/products/'
+    | '/solutions/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -252,12 +272,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SolutionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/products/': {
+      id: '/products/'
+      path: '/'
+      fullPath: '/products/'
+      preLoaderRoute: typeof ProductsIndexRouteImport
+      parentRoute: typeof ProductsRoute
+    }
     '/products/bluvia-500': {
       id: '/products/bluvia-500'
       path: '/bluvia-500'
       fullPath: '/products/bluvia-500'
       preLoaderRoute: typeof ProductsBluvia500RouteImport
       parentRoute: typeof ProductsRoute
+    }
+    '/solutions/': {
+      id: '/solutions/'
+      path: '/'
+      fullPath: '/solutions/'
+      preLoaderRoute: typeof SolutionsIndexRouteImport
+      parentRoute: typeof SolutionsRoute
     }
     '/solutions/bottled-water': {
       id: '/solutions/bottled-water'
@@ -292,10 +326,12 @@ declare module '@tanstack/react-router' {
 
 interface ProductsRouteChildren {
   ProductsBluvia500Route: typeof ProductsBluvia500Route
+  ProductsIndexRoute: typeof ProductsIndexRoute
 }
 
 const ProductsRouteChildren: ProductsRouteChildren = {
   ProductsBluvia500Route: ProductsBluvia500Route,
+  ProductsIndexRoute: ProductsIndexRoute,
 }
 
 const ProductsRouteWithChildren = ProductsRoute._addFileChildren(
@@ -307,6 +343,7 @@ interface SolutionsRouteChildren {
   SolutionsCommercialRoute: typeof SolutionsCommercialRoute
   SolutionsHomeRoute: typeof SolutionsHomeRoute
   SolutionsIndustrialRoute: typeof SolutionsIndustrialRoute
+  SolutionsIndexRoute: typeof SolutionsIndexRoute
 }
 
 const SolutionsRouteChildren: SolutionsRouteChildren = {
@@ -314,6 +351,7 @@ const SolutionsRouteChildren: SolutionsRouteChildren = {
   SolutionsCommercialRoute: SolutionsCommercialRoute,
   SolutionsHomeRoute: SolutionsHomeRoute,
   SolutionsIndustrialRoute: SolutionsIndustrialRoute,
+  SolutionsIndexRoute: SolutionsIndexRoute,
 }
 
 const SolutionsRouteWithChildren = SolutionsRoute._addFileChildren(

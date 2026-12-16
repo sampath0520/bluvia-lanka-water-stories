@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Website architecture
+- Keep verified site content in browser-safe data modules and section animation lifecycles in focused components; this prevents duplicated claims and cleans up scroll effects on navigation.
+- Parent content paths with subpages use an Outlet layout and an index leaf; this ensures direct subpage visits render their own content.
+- Quote requests are validated and prepared locally for an explicit WhatsApp send, never reported as delivered; no server submission service is connected.

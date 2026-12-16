@@ -31,7 +31,7 @@ type ButtonLinkProps = VariantProps<typeof buttonStyles> & {
 export function ButtonLink({ to, children, className, variant, arrow = true }: ButtonLinkProps) {
   return (
     <Link to={to} className={cn(buttonStyles({ variant }), className)}>
-      <span>{children}</span>
+      <span className="inline-flex items-center gap-3">{children}</span>
       {arrow ? <ArrowUpRight className="link-arrow size-4" aria-hidden="true" /> : null}
     </Link>
   );

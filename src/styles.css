@@ -312,3 +312,12 @@ button:hover .link-arrow {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Keep typography and lighting centralized across all editorial sections. */
+.hero-background { background: radial-gradient(circle at 70% 40%, var(--ocean), var(--navy) 65%); }
+.hero-light, .water-orb { display: none; }
+@layer utilities {
+  [class*="tracking-"] { letter-spacing: 0; }
+}
+
+.bluvia-product { mask-image: radial-gradient(ellipse at center, black 48%, transparent 74%); }

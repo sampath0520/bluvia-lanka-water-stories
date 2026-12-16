@@ -50,7 +50,7 @@ export function HeroSection() {
 
   return (
     <section ref={scope} className="dark-section relative min-h-[100svh] overflow-hidden" aria-labelledby="hero-title">
-      <div className="hero-background absolute inset-0 bg-[radial-gradient(circle_at_70%_40%,var(--ocean),var(--navy)_65%)]" />
+      <div className="hero-background absolute inset-0 " />
       <div className="hero-product-wrap absolute inset-y-0 right-0 w-full lg:w-[61%]">
         <img src={heroImage.url} alt="BLUVIA reverse osmosis purification system surrounded by a sweeping arc of water" width={1152} height={1440} fetchPriority="high" className="hero-product hero-product-mask size-full object-cover object-center opacity-45 lg:opacity-100" />
       </div>
