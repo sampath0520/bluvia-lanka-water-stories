@@ -2,18 +2,18 @@ import { useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
-import residentialImage from "@/assets/residential-application.webp.asset.json";
-import commercialImage from "@/assets/commercial-solutions.webp.asset.json";
-import industrialImage from "@/assets/industrial-solutions.webp.asset.json";
-import bottledImage from "@/assets/bottled-water-solutions.webp.asset.json";
+import { residentialApplication as residentialImage } from "@/data/image-assets";
+import { commercialSolutions as commercialImage } from "@/data/image-assets";
+import { industrialSolutions as industrialImage } from "@/data/image-assets";
+import { bottledWaterSolutions as bottledImage } from "@/data/image-assets";
 import { SectionHeading } from "@/components/section-heading";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 const applications = [
-  { title: "Residential installations", type: "HOMES", image: residentialImage.url, href: "/solutions/home" },
-  { title: "Hotels and restaurants", type: "HOSPITALITY", image: commercialImage.url, href: "/solutions/commercial" },
-  { title: "Commercial facilities", type: "COMMERCIAL", image: industrialImage.url, href: "/solutions/commercial" },
-  { title: "Production applications", type: "PRODUCTION", image: bottledImage.url, href: "/solutions/bottled-water" },
+  { title: "Residential installations", type: "HOMES", image: residentialImage, href: "/solutions/home" },
+  { title: "Hotels and restaurants", type: "HOSPITALITY", image: commercialImage, href: "/solutions/commercial" },
+  { title: "Commercial facilities", type: "COMMERCIAL", image: industrialImage, href: "/solutions/commercial" },
+  { title: "Production applications", type: "PRODUCTION", image: bottledImage, href: "/solutions/bottled-water" },
 ] as const;
 
 export function ProjectsSection() {

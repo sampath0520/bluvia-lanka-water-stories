@@ -1,6 +1,6 @@
 import { useRef } from "react";
 
-import bluviaImage from "@/assets/bluvia-premium-purifier.webp.asset.json";
+import { bluviaPremiumPurifier as bluviaImage } from "@/data/image-assets";
 import { ButtonLink } from "@/components/ui/button-link";
 import { WaterAtmosphere } from "@/components/water-atmosphere";
 import { gsap, useGSAP } from "@/lib/gsap";
@@ -42,7 +42,7 @@ export function BluviaShowcase() {
           <div className="absolute left-1/2 top-1/2 size-[19rem] -translate-x-1/2 -translate-y-1/2 sm:size-[28rem]">
             <div className="water-ripple absolute inset-0" /><div className="water-ripple absolute inset-0" /><div className="water-ripple absolute inset-0" />
           </div>
-          <img src={bluviaImage.url} alt="Premium BLUVIA water purifier with a flowing water ribbon" width={1152} height={1440} loading="lazy" className="bluvia-product absolute inset-0 size-full object-contain" />
+          <img src={bluviaImage} alt="Premium BLUVIA water purifier with a flowing water ribbon" width={1152} height={1440} loading="lazy" className="bluvia-product absolute inset-0 size-full object-contain" />
           <span className="absolute bottom-5 right-0 hidden text-[0.6rem] font-semibold uppercase tracking-[0.28em] text-on-dark-muted lg:block">Natural Lanka Water Solutions · Premium Brand</span>
         </div>
       </div>

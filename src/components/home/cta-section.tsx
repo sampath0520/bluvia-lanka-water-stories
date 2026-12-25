@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { Phone } from "lucide-react";
 
-import heroImage from "@/assets/hero-ro-system.webp.asset.json";
+import { heroRoSystem as heroImage } from "@/data/image-assets";
 import { ButtonLink } from "@/components/ui/button-link";
 import { WaterAtmosphere } from "@/components/water-atmosphere";
 import { contact } from "@/data/site";
@@ -20,7 +20,7 @@ export function CTASection() {
 
   return (
     <section ref={scope} className="dark-section overflow-hidden py-20 lg:py-28">
-      <div className="cta-water absolute inset-y-0 right-0 w-[70%] opacity-25"><img src={heroImage.url} alt="" width={1152} height={1440} loading="lazy" className="size-full object-cover" /></div>
+      <div className="cta-water absolute inset-y-0 right-0 w-[70%] opacity-25"><img src={heroImage} alt="" width={1152} height={1440} loading="lazy" className="size-full object-cover" /></div>
       <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/95 to-navy/50" />
       <WaterAtmosphere density={25} />
       <div className="water-orb absolute -right-32 -top-20 size-[36rem]" />

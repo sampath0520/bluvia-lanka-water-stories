@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { CalendarCheck, Check, MessageCircle, Phone, Wrench } from "lucide-react";
 
-import serviceImage from "@/assets/service-technician.webp.asset.json";
+import { serviceTechnician as serviceImage } from "@/data/image-assets";
 import { ButtonLink } from "@/components/ui/button-link";
 import { contact } from "@/data/site";
 import { gsap, useGSAP } from "@/lib/gsap";
@@ -24,7 +24,7 @@ export function ServiceSection() {
     <section ref={scope} className="bg-background py-20 lg:py-32">
       <div className="section-shell grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <div className="service-image-mask relative overflow-hidden rounded-xl shadow-elegant">
-          <div className="aspect-[4/3] overflow-hidden"><img src={serviceImage.url} alt="Technician inspecting a water filtration system" width={1472} height={1104} loading="lazy" className="service-image size-full scale-105 object-cover" /></div>
+          <div className="aspect-[4/3] overflow-hidden"><img src={serviceImage} alt="Technician inspecting a water filtration system" width={1472} height={1104} loading="lazy" className="service-image size-full scale-105 object-cover" /></div>
           <div className="absolute bottom-5 left-5 right-5 flex items-center gap-4 rounded-lg border border-on-dark/15 bg-navy/90 p-4 text-on-dark backdrop-blur-lg sm:bottom-7 sm:left-7 sm:right-auto">
             <span className="grid size-11 place-items-center rounded-full bg-aqua text-primary-foreground"><Wrench className="size-5" /></span>
             <div><p className="text-xs font-bold">Need service assistance?</p><a href={contact.phoneHref} className="mt-1 block text-sm font-bold text-aqua hover:text-aqua-bright">{contact.phoneDisplay}</a></div>

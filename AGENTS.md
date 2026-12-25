@@ -33,3 +33,5 @@ use the editor.
 - Keep verified site content in browser-safe data modules and section animation lifecycles in focused components; this prevents duplicated claims and cleans up scroll effects on navigation.
 - Parent content paths with subpages use an Outlet layout and an index leaf; this ensures direct subpage visits render their own content.
 - Quote requests are validated and prepared locally for an explicit WhatsApp send, never reported as delivered; no server submission service is connected.
+
+- Serve website imagery from real files in `public/assets` through `src/data/image-assets.ts`, not Lovable asset URLs, so external hosting remains portable.

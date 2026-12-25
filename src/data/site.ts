@@ -1,10 +1,10 @@
-import homeSolutions from "@/assets/home-solutions.webp.asset.json";
-import commercialSolutions from "@/assets/commercial-solutions.webp.asset.json";
-import industrialSolutions from "@/assets/industrial-solutions.webp.asset.json";
-import bottledSolutions from "@/assets/bottled-water-solutions.webp.asset.json";
-import product500 from "@/assets/bluvia-500-illustration.webp.asset.json";
-import product1000 from "@/assets/capacity-1000-illustration.webp.asset.json";
-import product2500 from "@/assets/capacity-2500-illustration.webp.asset.json";
+import { homeSolutions as homeSolutions } from "@/data/image-assets";
+import { commercialSolutions as commercialSolutions } from "@/data/image-assets";
+import { industrialSolutions as industrialSolutions } from "@/data/image-assets";
+import { bottledWaterSolutions as bottledSolutions } from "@/data/image-assets";
+import { bluvia500Illustration as product500 } from "@/data/image-assets";
+import { capacity1000Illustration as product1000 } from "@/data/image-assets";
+import { capacity2500Illustration as product2500 } from "@/data/image-assets";
 
 export const contact = {
   phoneDisplay: "070 620 2320",
@@ -34,7 +34,7 @@ export const solutions = [
   {
     title: "Home Solutions",
     copy: "Pure and reliable water solutions for your family.",
-    image: homeSolutions.url,
+    image: homeSolutions,
     alt: "Modern home representing residential water purification applications",
     href: "/solutions/home",
     number: "01",
@@ -42,7 +42,7 @@ export const solutions = [
   {
     title: "Commercial Solutions",
     copy: "Water purification systems for hotels, restaurants and offices.",
-    image: commercialSolutions.url,
+    image: commercialSolutions,
     alt: "Hotel representing commercial water purification applications",
     href: "/solutions/commercial",
     number: "02",
@@ -50,7 +50,7 @@ export const solutions = [
   {
     title: "Industrial Solutions",
     copy: "High-capacity purification systems for factories and production facilities.",
-    image: industrialSolutions.url,
+    image: industrialSolutions,
     alt: "Industrial facility representing high-capacity purification applications",
     href: "/solutions/industrial",
     number: "03",
@@ -58,7 +58,7 @@ export const solutions = [
   {
     title: "Bottled Water Solutions",
     copy: "Complete RO systems for bottled water production.",
-    image: bottledSolutions.url,
+    image: bottledSolutions,
     alt: "Water bottle representing bottled water production applications",
     href: "/solutions/bottled-water",
     number: "04",
@@ -70,7 +70,7 @@ export const products = [
     name: "BLUVIA 500",
     capacity: "Up to 500 Liters per Day",
     description: "A complete water purification system for suitably assessed applications.",
-    image: product500.url,
+    image: product500,
     position: "left",
     href: "/products/bluvia-500",
     badge: "Featured",
@@ -79,7 +79,7 @@ export const products = [
     name: "1,000 LPD System",
     capacity: "Capacity category · 1,000 LPD",
     description: "Contact us for specifications and a suitable configuration.",
-    image: product1000.url,
+    image: product1000,
     position: "center",
     href: "/contact",
     badge: "Capacity option",
@@ -88,7 +88,7 @@ export const products = [
     name: "2,500–3,000 LPD System",
     capacity: "Capacity category · 2,500–3,000 LPD",
     description: "Contact us for specifications and a suitable configuration.",
-    image: product2500.url,
+    image: product2500,
     position: "right",
     href: "/contact",
     badge: "Capacity option",

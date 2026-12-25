@@ -1,11 +1,11 @@
 import { useRef, type ReactNode } from "react";
 import { Check } from "lucide-react";
 
-import aboutImage from "@/assets/about-nature.webp.asset.json";
-import bluviaImage from "@/assets/bluvia-premium-purifier.webp.asset.json";
-import productImage from "@/assets/bluvia-product-family.webp.asset.json";
-import serviceImage from "@/assets/service-technician.webp.asset.json";
-import industrialImage from "@/assets/industrial-solutions.webp.asset.json";
+import { aboutNature as aboutImage } from "@/data/image-assets";
+import { bluviaPremiumPurifier as bluviaImage } from "@/data/image-assets";
+import { bluviaProductFamily as productImage } from "@/data/image-assets";
+import { serviceTechnician as serviceImage } from "@/data/image-assets";
+import { industrialSolutions as industrialImage } from "@/data/image-assets";
 import { CTASection } from "@/components/home/cta-section";
 import { ProductsSection } from "@/components/home/products-section";
 import { ProjectsSection } from "@/components/home/projects-section";
@@ -19,7 +19,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 export type PageContent = { eyebrow: string; title: string; description: string; heading: string; body: string };
 export type InnerPageKind = "about" | "bluvia" | "solutions" | "products" | "service" | "projects" | "solution";
 
-const images = { about: aboutImage.url, bluvia: bluviaImage.url, solutions: industrialImage.url, products: productImage.url, service: serviceImage.url, projects: industrialImage.url, solution: industrialImage.url };
+const images = { about: aboutImage, bluvia: bluviaImage, solutions: industrialImage, products: productImage, service: serviceImage, projects: industrialImage, solution: industrialImage };
 
 export function InnerPage({ content, kind, children }: { content: PageContent; kind: InnerPageKind; children?: ReactNode }) {
   const scope = useRef<HTMLDivElement>(null);

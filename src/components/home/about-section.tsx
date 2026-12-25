@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { Building2, Factory, House } from "lucide-react";
 
-import aboutImage from "@/assets/about-nature.webp.asset.json";
+import { aboutNature as aboutImage } from "@/data/image-assets";
 import { ButtonLink } from "@/components/ui/button-link";
 import { gsap, useGSAP } from "@/lib/gsap";
 
@@ -24,7 +24,7 @@ export function AboutSection() {
       <div className="section-shell grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
         <div className="about-image-mask relative overflow-hidden rounded-xl shadow-elegant">
           <div className="aspect-[4/3] overflow-hidden">
-            <img src={aboutImage.url} alt="Mountain lake landscape illustrating a connection to natural water" width={1600} height={1067} loading="lazy" className="about-image size-full scale-105 object-cover" />
+            <img src={aboutImage} alt="Mountain lake landscape illustrating a connection to natural water" width={1600} height={1067} loading="lazy" className="about-image size-full scale-105 object-cover" />
           </div>
           <div className="absolute inset-x-0 bottom-0 h-1 caustic-line" />
           <div className="glass-dark absolute bottom-5 left-5 rounded-md px-4 py-3 text-xs font-semibold text-on-dark sm:bottom-7 sm:left-7">Water, thoughtfully managed.</div>
